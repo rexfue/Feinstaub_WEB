@@ -71,8 +71,7 @@ async function checkHost(req, res, next) {
         if (uri.substring(1,4) == 'map') {
             nbr = uri.substring(9)+'_m';
         }
-        let r = await apidatas.api.putTheCalls(dbs,{'datetime': moment().toDate(), 'sid': nbr});
-        console.log(r);
+        await apidatas.api.putTheCalls(dbs,{'datetime': moment().toDate(), 'sid': nbr});
     }
     if (req.url.substring(4,5) == 'i') {
         req.url = '/fs/' + req.url.substring(5);
