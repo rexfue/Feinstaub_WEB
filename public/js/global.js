@@ -373,7 +373,11 @@ $(document).ready(function() {
 //				korrelation = {'address':{},'location': {},'espid': "", 'sensors': [{'id': aktsensorid}]};
 				showError(2,"No data at korrelation ", aktsensorid);
 //					return -1;
-			} else {
+            } else {
+                if (data.name.startsWith('Radia')) {
+                    showError(3,"This is a Radiation-Sensor", aktsensorid);
+                    return -1;
+                }
                 korrelation = data;
                 fstAlarm = data.alarm;
             }
@@ -705,17 +709,24 @@ $(document).ready(function() {
 	}
 
 
-	function showError(err,txt,id) {
-	    console.log("*** Fehler: " + txt + " from id " + id);
-	    let errtxt = "";
-	    if (err == 1) {
-	    	errtxt = "Dieser Sensor (" + id + ") liefert keine aktuellen Daten!";
-		} else if (err == 2) {
-	    	errtxt = "Sensor Nr. " + id + " existiert nicht in der Datenbank";
-		}
-		$('#errorDialog').text(errtxt);
-		dialogError.dialog("open");
+    function showError(err, txt, id) {
+        console.log("*** Fehler: " + txt + " from id " + id);
+        let errtxt = "";
+        if (err == 1) {
+            errtxt = "Dieser Sensor (" + id + ") liefert keine aktuellen Daten!";
+        } else if (err == 2) {
+            if (id == -1) {
+                errtxt = "Keine Sensornummer eingegeben!\nBitte eingeben";
+            } else {
+                errtxt = "Sensor Nr. " + id + " existiert nicht in der Datenbank";
+            }
+        } else if (err == 3) {
+            errtxt = "Sensor Nr. " + id + " ist ein Geigerzähler-Sensor!";
+        }
+        $('#errorDialog').text(errtxt);
+        dialogError.dialog("open");
     }
+
 
     function showNewDate() {
         moment.locale('de', {

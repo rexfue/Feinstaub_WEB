@@ -32,6 +32,29 @@ async function getCity(db, sensorid) {
 }
 
 
+// ***********************************************************
+// putTheCalls  -  Aufrufe der Seite in der Db speichern
+//
+//  Parameter:
+//      db:     Mongo-Database
+//      data:   JSON string to put into db
+//
+// return:
+//      error, if not correctly saved, else 'OK'
+// ***********************************************************
+async function putTheCalls(db, data) {
+    let collection = db.collection('calls');
+    try {
+        await collection.insertOne(data);
+    }
+    catch(e) {
+        console.log(e);
+        return {error: e};
+    }
+    return {error: "OK"};
+}
+
+
 // API to put data into dBase
 router.post('/putdata/:what', function(req,res) {
     let db = req.app.get('dbase');
@@ -857,8 +880,5 @@ async function getApiCities(db, country, pm) {
 }
 
 
-
-
-
 module.exports = router;
-module.exports.api = { getCity };
+module.exports.api = { getCity , putTheCalls};

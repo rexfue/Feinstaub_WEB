@@ -36,12 +36,12 @@ app.use(express.static("node_modules/bootstrap/dist"));
 app.use(express.static("node_modules/jquery/dist"));
 app.use(express.static("node_modules/moment/min"));
 
-
 async function checkHost(req, res, next) {
     if (
         (req.headers.host == 'feinstaub.rexfue.de') ||
         (req.headers.host == 'develop.rexfue.de') ||
         (req.headers.host == 'localhost:3005') ||
+        (req.headers.host == 'play.rexfue.de:3008') ||
         (req.headers.host == 'nuccy:3005') ||
         (req.headers.host == '213.136.85.253:3005') ||
         (req.headers.host == 'macbig:3005')                 //Port is important if the url has it
@@ -55,9 +55,9 @@ async function checkHost(req, res, next) {
 
     let uri = req.url.substr(3);
     let city = "unknown";
+    let dbs = app.get('dbase');
     if (!isNaN(uri.substring(1) - parseInt(uri.substring(1))))
     {
-        let dbs = app.get('dbase');
         city = await apidatas.api.getCity(dbs, parseInt(uri.substring(1)));
     }
 
@@ -67,6 +67,12 @@ async function checkHost(req, res, next) {
         ((uri.substring(1,4) == 'map') && (uri.substring(4,5) != 'd'))
     ) {
         console.log(moment().format(),"  ", uri, "  ", city);
+        let nbr =  uri.substring(1);
+        if (uri.substring(1,4) == 'map') {
+            nbr = uri.substring(9)+'_m';
+        }
+        let r = await apidatas.api.putTheCalls(dbs,{'datetime': moment().toDate(), 'sid': nbr});
+        console.log(r);
     }
     if (req.url.substring(4,5) == 'i') {
         req.url = '/fs/' + req.url.substring(5);

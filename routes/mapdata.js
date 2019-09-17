@@ -40,7 +40,7 @@ router.get('/getaktdata/', function (req, res) {
     }
 */
 
-    var collection = db.collection('mapdata');                         // die 'korrelation' verwenden
+    var collection = db.collection('mapdata');                         // die collection verwenden
     var aktData = [];                                                   // hier die daten sammeln
     var now = moment();                                                 // akt. Uhrzeit
     var lastDate = 0;
@@ -75,6 +75,9 @@ router.get('/getaktdata/', function (req, res) {
  //       console.log(docs);
         for (var i=0; i< docs.length; i++) {
             var item = docs[i];
+            if (!isPM(item.name)) {
+                continue;
+            }
             var oneAktData = {};
             oneAktData['location'] = item.location.coordinates;
             oneAktData['id'] = item._id;                                // ID des Sensors holen
