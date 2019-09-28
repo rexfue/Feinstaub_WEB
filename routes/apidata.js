@@ -119,6 +119,7 @@ router.get('/getdata', function (req, res) {
 router.get('/getprops', function (req, res) {
     let db = req.app.get('dbase');
     let sid=0;
+    let plz=null;
     if (!((req.query.sensorid == undefined) || (req.query.sensorid == ""))) {
         sid = parseInt(req.query.sensorid);
     }
@@ -130,8 +131,13 @@ router.get('/getprops', function (req, res) {
     if(!((req.query.sensortyp === undefined)  || (req.query.sensortyp ==""))) {
         name = req.query.sensortyp;
     }
-
-    getAPIprops(db, sid, name, dt)
+    if(req.query.plz != undefined) {
+        plz = req.query.plz.split(",");
+        for (let i=0; i< plz.length; i++) {
+            plz[i] = parseInt(plz[i]);
+        }
+    }
+    getAPIprops(db, sid, name, dt, plz)
         .then(erg => res.json(erg));
 });
 
@@ -603,7 +609,7 @@ async function getAPIalldata(db,dt) {
 // return:
 //      JSON Dokument mit den angefragten werten
 // *********************************************
-async function getAPIprops(db,sid,typ,dt) {
+async function getAPIprops(db,sid,typ,dt,plz) {
     let properties = [];
     let erg = [];
     let entry = {};
@@ -619,6 +625,9 @@ async function getAPIprops(db,sid,typ,dt) {
         }
     } else {
         query = { _id:sid };
+    }
+    if (plz != null) {
+        query['location.0.address.plz']= { $in : plz};
     }
     properties = await pcoll.find(query).sort({_id: 1}).toArray();
 //    console.log("Anzahl properties gekommen: ",properties.length);
