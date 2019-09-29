@@ -120,6 +120,7 @@ router.get('/getprops', function (req, res) {
     let db = req.app.get('dbase');
     let sid=0;
     let plz=null;
+    let cntry=null;
     if (!((req.query.sensorid == undefined) || (req.query.sensorid == ""))) {
         sid = parseInt(req.query.sensorid);
     }
@@ -137,7 +138,10 @@ router.get('/getprops', function (req, res) {
             plz[i] = parseInt(plz[i]);
         }
     }
-    getAPIprops(db, sid, name, dt, plz)
+    if(req.query.country != undefined) {
+        cntry = req.query.country.toUpperCase();
+    }
+    getAPIprops(db, sid, name, dt, plz, cntry)
         .then(erg => res.json(erg));
 });
 
@@ -609,7 +613,7 @@ async function getAPIalldata(db,dt) {
 // return:
 //      JSON Dokument mit den angefragten werten
 // *********************************************
-async function getAPIprops(db,sid,typ,dt,plz) {
+async function getAPIprops(db,sid,typ,dt,plz,country) {
     let properties = [];
     let erg = [];
     let entry = {};
@@ -628,6 +632,9 @@ async function getAPIprops(db,sid,typ,dt,plz) {
     }
     if (plz != null) {
         query['location.0.address.plz']= { $in : plz};
+    }
+    if (country != null) {
+        query['location.0.address.country']= country;
     }
     properties = await pcoll.find(query).sort({_id: 1}).toArray();
 //    console.log("Anzahl properties gekommen: ",properties.length);
@@ -713,7 +720,7 @@ function parseParams(avg, span, dt) {
 //  Parameter:
 //      db:     database
 //      bounds: corner coordinates of map or polygone for town border
-//      stype:  'PM' or 'THP' or 'TH' os 'T' or 'H'  (default: 'PM')
+//      stype:  'PM' or 'THP' or 'TH' or 'T' or 'H'  (default: 'PM')
 //      ptype:  type of problem (undefined means ALL problems)
 //      st:     date to calculate for
 //
@@ -819,7 +826,7 @@ function isPM(name) {
 //
 //  Parameter:
 //      db:     database
-//      county:  2 character coutrycode to find the citie (all => world)
+//      county:  2 character coutrycode to find the city (all => world)
 //      pm:     PM for particulate sensors, THP for temp/hum/press-sensors
 //
 // return:

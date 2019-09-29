@@ -15,7 +15,7 @@ RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 RUN touch cmds.sh \
 	&& echo 'npm start' >>cmds.sh
 
-EXPOSE 3005
+EXPOSE 3008
 
 CMD sh ./cmds.sh
 
