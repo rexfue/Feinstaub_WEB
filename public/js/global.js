@@ -1583,7 +1583,10 @@ function createGlobObtions() {
         let pmi = datas.minmax.press_min/100;
         let pma = datas.minmax.press_max/100;
         let lopy=0, hipy=0;
-        if (pmi < 990) {
+        lopy = (Math.ceil((pmi-10)/10))*10;
+        hipy = (Math.floor((pma+10)/10))*10;
+
+/*        if (pmi < 990) {
             lopy = (Math.ceil((pmi-5)/5))*5;
             hipy = lopy + 50;
         } else {
@@ -1591,7 +1594,7 @@ function createGlobObtions() {
             lopy = hipy-50;
         }
 //        let lopy = tmi/5
-
+*/
         var yAxis_press = {													// 3
 			title: {
 				text: 'Luftdruck hPa',

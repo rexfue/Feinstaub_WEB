@@ -369,3 +369,7 @@ radio {
 .bord1 {
     border-top: 2px black solid;
 }
+
+#meldung h2 {
+	padding-top: 30px;
+}

@@ -261,7 +261,9 @@ async function getDayData(db, sensorid, sensorname, altitude, st, avg, live, spe
                     'minmax': await calcMinMaxAvgBMP(db, sensorid, docs)};
                 } else if (sensorname == "BME280") {
                     for ( let i=docs.length-1; i>=0; i--) {
-                        if ((docs[i].pressure == undefined) || (docs[i].humidity == undefined) || (docs[i].temperature == undefined)) {
+                        if ((docs[i].pressure == undefined) || (docs[i].humidity == undefined) || (docs[i].temperature == undefined) ||
+                            isNaN(docs[i].pressure) || isNaN(docs[i].humidity) || isNaN(docs[i].temperature))
+                        {
                             docs.splice(i, 1);
                         }
                     }
@@ -320,7 +322,9 @@ async function getWeekData(db, sensorid, sensorname, altitude , st, live) {
             return ({'docs': x.THP, 'minmax': await calcMinMaxAvgBMP(db, sensorid, docs)});
         } else if (sensorname == "BME280") {
             for ( let i=docs.length-1; i>=0; i--) {
-                if ((docs[i].pressure == undefined) || (docs[i].humidity == undefined) || (docs[i].temperature == undefined)) {
+                if ((docs[i].pressure == undefined) || (docs[i].humidity == undefined) || (docs[i].temperature == undefined) ||
+                    isNaN(docs[i].pressure) || isNaN(docs[i].humidity) || isNaN(docs[i].temperature))
+                {
                     docs.splice(i, 1);
                 }
             }
