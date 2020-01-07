@@ -40,7 +40,7 @@ app.use(express.static("node_modules/moment/min"));
 async function checkHost(req, res, next) {
     if (
         (req.headers.host == 'feinstaub.rexfue.de') ||
-        (req.headers.host == 'develop.rexfue.de') ||
+        (req.headers.host == 'test2.citysensor.de') ||
         (req.headers.host == 'localhost:'+PORT) ||
         (req.headers.host == 'play.rexfue.de:'+PORT) ||
         (req.headers.host == 'nuccy:'+PORT) ||

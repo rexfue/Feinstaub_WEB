@@ -625,7 +625,7 @@ async function getAPIprops(db,sid,typ,dt,plz,country) {
         } else if (typ == 'PM') {
             query = {date_since: {$gte: new Date(dt)}, name: { $in: ['SDS011', 'PMS7003', 'PMS3003', 'PMS5003', 'HPM', 'SDS021', 'PPD42NS']}};
         } else {
-            query = {date_since: {$gte: new Date(dt)}, name: typ};
+            query = {date_since: {$gte: new Date(dt)}, name: {$regex: typ}};
         }
     } else {
         query = { _id:sid };
