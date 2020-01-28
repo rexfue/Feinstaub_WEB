@@ -604,7 +604,7 @@ async function calcMinMaxAvgBME(db, sid, data) {
 }
 
 function isPM(name) {
-    if ((name == "SDS011") || (name.startsWith("PPD")) || (name.startsWith("PMS"))) {
+    if ((name == "SDS011") || (name.startsWith("PPD"))  || (name == "SPS30") || (name.startsWith("PMS"))) {
         return true;
     }
     return false;
