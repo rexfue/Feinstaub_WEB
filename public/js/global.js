@@ -688,13 +688,13 @@ $(document).ready(function() {
                 if (addr.number !== undefined) {
                     adtxt += addr.number + ', ';
                 }
-                if (addr.street !== undefined) {
-                    adtxt += addr.street + ', ';
-                }
             }
-            if (addr.region !== undefined) {
-                adtxt += addr.region + ', ';
+            if (addr.street !== undefined) {
+                adtxt += addr.street + ', ';
             }
+            // if (addr.region !== undefined) {
+            //     adtxt += addr.region + ', ';
+            // }
             if (addr.plz !== undefined) {
                 adtxt += addr.plz + ' ';
             }
@@ -742,7 +742,7 @@ $(document).ready(function() {
 
     function startPlot(what,d1,d2,sensor,start,live) {
 		var name = sensor.name;
-		if((name.startsWith("SDS")) || (name.startsWith("PMS")) || (name.startsWith("PPD"))) {
+		if((name.startsWith("SDS")) || (name.startsWith("SPS"))  || (name.startsWith("PMS")) || (name.startsWith("PPD"))) {
             if ((what == 'oneyear') || (what == 'onemonth')) {						    // gleich plotten
                 PlotYearfs(what, d1, sensor,live);
 				showNewDate();
