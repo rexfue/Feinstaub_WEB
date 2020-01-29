@@ -254,7 +254,7 @@ router.get('/storeSensors/', function (req, res) {
 });
 
 function isPM(name) {
-    if ((name == "SDS011") || (name.startsWith("PPD")) || (name.startsWith("PMS"))) {
+    if ((name == "SDS011") || (name == "SPS30") || (name.startsWith("PPD")) || (name.startsWith("PMS"))) {
         return true;
     }
     return false;
