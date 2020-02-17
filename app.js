@@ -47,7 +47,6 @@ async function checkHost(req, res, next) {
         req.url = '/fs' + req.url;
     }
 
-    console.log(`MAINT: ${MAINT}  MOVE: ${MOVE}  path: ${req.path}`)
 //    console.log("Path:",req.path);
     if(req.path.startsWith('/TEST')) {
         req.url = '/TEST' + req.url;
