@@ -9,10 +9,16 @@ var idx = 'index';
 var mapit = 'mapit';
 var title = 'Feinstaub';
 
+const MOVE = true;
 
 if (MAINT==true) {
     idx = 'maintenance';
     mapit = 'maintenance';
+}
+
+if (MOVE==true) {
+    idx = 'umzug';
+    mapit = 'umzug';
 }
 
 // GET home page.

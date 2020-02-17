@@ -8,26 +8,24 @@ const moment = require('moment');
 
 // Consts
 
-const MONGOBASE = 'Feinstaubi_A';
+const debug = process.env.DEBUG || false;
 
-let PORT = process.env.SERVERPORT;											// Port for server
-let MONGOHOST = process.env.MONGOHOST;
-let MONGOPORT = process.env.MONGOPORT;
-let MONGOAUTH = process.env.MONGOAUTH;
-let MONGOUSRP = process.env.MONGOUSRP;
+const DEFAULTPORT = 3008;
 
-if (MONGOHOST === undefined) { MONGOHOST = 'localhost';}
-if (MONGOPORT === undefined) { MONGOPORT =  27017; }
-if (PORT === undefined) { PORT =  3008; }
+const PORT = process.env.SERVERPORT || DEFAULTPORT;											// Port for server
 
+const MONGOHOST = process.env.MONGOHOST || 'localhost';
+const MONGOPORT = process.env.MONGOPORT || 27017;
+const MONGOAUTH = process.env.MONGOAUTH || false;
+const MONGOUSRP = process.env.MONGOUSRP || "";
+const MONGOBASE = process.env.MONGOBASE || 'Feinstaubi_A';
 
-let MONGO_URL = 'mongodb://'+MONGOHOST+':'+MONGOPORT;  	// URL to mongo database
-if (MONGOAUTH == 'true') {
-    MONGO_URL = 'mongodb://'+MONGOUSRP+'@' + MONGOHOST + ':' + MONGOPORT + '/?authSource=admin';          // URL to mongo database
-}
+const MONGO_URL = MONGOAUTH ? 'mongodb://'+MONGOUSRP+'@' + MONGOHOST + ':' + MONGOPORT + '/?authSource=admin' :  'mongodb://'+MONGOHOST+':'+MONGOPORT;	// URL to mongo database
 
 console.log(os.hostname());
-// console.log(MONGO_URL);
+if (debug) {
+    console.log(`MongoURL = "${MONGO_URL}" and Database = ${MONGOBASE}`);
+}
 
 app.set('views','./views');
 app.set('view engine','pug');
@@ -40,6 +38,7 @@ app.use(express.static("node_modules/moment/min"));
 async function checkHost(req, res, next) {
     if (
         (req.headers.host == 'feinstaub.rexfue.de') ||
+        (req.headers.host == 'feinstaub.citysensor.de') ||
         (req.headers.host == 'test2.citysensor.de') ||
         (req.headers.host == 'localhost:'+PORT) ||
         (req.headers.host == 'play.rexfue.de:'+PORT) ||
@@ -49,6 +48,7 @@ async function checkHost(req, res, next) {
     ) {
         req.url = '/fs' + req.url;
     }
+
 //    console.log("Path:",req.path);
     if(req.path.startsWith('/TEST')) {
         req.url = '/TEST' + req.url;
@@ -59,7 +59,7 @@ async function checkHost(req, res, next) {
     let dbs = app.get('dbase');
     if (!isNaN(uri.substring(1) - parseInt(uri.substring(1))))
     {
-        city = await apidatas.api.getCity(dbs, parseInt(uri.substring(1)));
+//        city = await apidatas.api.getCity(dbs, parseInt(uri.substring(1)));
     }
 
     if(
@@ -72,7 +72,7 @@ async function checkHost(req, res, next) {
         if (uri.substring(1,4) == 'map') {
             nbr = uri.substring(9)+'_m';
         }
-        await apidatas.api.putTheCalls(dbs,{'datetime': moment().toDate(), 'sid': nbr});
+//        await apidatas.api.putTheCalls(dbs,{'datetime': moment().toDate(), 'sid': nbr});
     }
     if (req.url.substring(4,5) == 'i') {
         req.url = '/fs/' + req.url.substring(5);
