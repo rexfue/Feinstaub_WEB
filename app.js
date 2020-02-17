@@ -8,15 +8,13 @@ const moment = require('moment');
 
 // Consts
 
-const debug = process.env.DEBUG || false;
+const debug = (process.env.DEBUG=="true");
 
-const DEFAULTPORT = 3008;
-
-const PORT = process.env.SERVERPORT || DEFAULTPORT;											// Port for server
+const PORT = process.env.SERVERPORT || 3008;											// Port for server
 
 const MONGOHOST = process.env.MONGOHOST || 'localhost';
 const MONGOPORT = process.env.MONGOPORT || 27017;
-const MONGOAUTH = process.env.MONGOAUTH || false;
+const MONGOAUTH = (process.env.MONGOAUTH=="true");
 const MONGOUSRP = process.env.MONGOUSRP || "";
 const MONGOBASE = process.env.MONGOBASE || 'Feinstaubi_A';
 
@@ -49,6 +47,7 @@ async function checkHost(req, res, next) {
         req.url = '/fs' + req.url;
     }
 
+    console.log(`MAINT: ${MAINT}  MOVE: ${MOVE}  path: ${req.path}`)
 //    console.log("Path:",req.path);
     if(req.path.startsWith('/TEST')) {
         req.url = '/TEST' + req.url;

@@ -4,12 +4,12 @@ var router = express.Router();
 var pkg = require('../package.json');
 
 
-var MAINT = false;
 var idx = 'index';
 var mapit = 'mapit';
 var title = 'Feinstaub';
 
-const MOVE = true;
+const MAINT = (process.env.MAINTENANCE=="true");
+const MOVE = (process.env.MOVE=="true")
 
 if (MAINT==true) {
     idx = 'maintenance';
@@ -63,7 +63,5 @@ router.get('/:nam', function(req, res, next) {
         name : name});
     }
 });
-
-
 
 module.exports = router;

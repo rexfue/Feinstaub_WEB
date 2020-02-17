@@ -1,7 +1,7 @@
 {
   "name": "feinstaub",
-  "version": "2.4.29",
-  "date": "2020-01-28",
+  "version": "2.4.31",
+  "date": "2020-02-17",
   "description": "",
   "main": "app.js",
   "scripts": {
