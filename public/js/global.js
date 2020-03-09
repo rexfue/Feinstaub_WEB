@@ -1037,6 +1037,21 @@ function createGlobObtions() {
             }).add();
     }
 
+    function plotMaxLines(max, color, txt, unit, y, align) {
+        return {
+            color: color,
+            value: max,
+            width: 1, // Width of the line
+            label: {
+                useHTML: true,
+                text: `${txt} ${max} ${unit}`,
+                y: y,
+                align: align,
+                style: {color: color},
+            },
+            zIndex: 8,
+        }
+    }
 
     // Plot Feinstaub
 	var PlotItfs = function(what, datas, sensor,start,live) {
@@ -1233,7 +1248,7 @@ function createGlobObtions() {
 			maxY = globMaxY;
 		}
 
-        var labelText =  (datas.docs.length==0)? '' : 'Grenzwert 50µg/m<sup>3</sup>';
+        var labelText =  (datas.docs.length==0)? '' : 'Grenzwert_P10 50µg/m<sup>3</sup>';
 
 		var yAxis_dust =  {											// 0
 				opposite: true,
@@ -1299,7 +1314,10 @@ function createGlobObtions() {
 		options.yAxis[0] = yAxis_dust;
 		options.chart.zoomType = 'x';
 		if (what == 'oneday') {
-            options.yAxis[0].plotLines = plot50lineDay;
+            // options.yAxis[0].plotLines = [
+            //     plotMaxLines(50, 'red', 'P10', 'µg/m<sup>3</sup>' -5, 'left'),
+            //     plotMaxLines(25, 'red', 'P2.5', 'µg/m<sup>3</sup>' -5, 'left'),
+            // ]
 			options.series[0] = series_P10_m;
 			options.series[1] = series_P2_5_m;
             if(showscatter) {
@@ -1326,7 +1344,10 @@ function createGlobObtions() {
                 options.xAxis.max = dlt.valueOf();
 			}
 		} else if (what == 'oneweek'){
-            options.yAxis[0].plotLines = plot50lineWeek;
+            options.yAxis[0].plotLines = [
+                    plotMaxLines(50, 'red', 'Grenzwert P10', 'µg/m<sup>3</sup>', -5, 'left'),
+                    plotMaxLines(25, 'red', 'Grenzwert P2.5', 'µg/m<sup>3</sup>', -5, 'left'),
+                ],
             options.series[0] = series_P10_m;
             options.series[1] = series_P2_5_m;
             if(showscatter) {
@@ -1739,130 +1760,80 @@ function createGlobObtions() {
 		} else {
             dlt.subtract(366, 'd');
         }
-		var localOptions = {
-		        chart: {
-		            type: 'column'
+        var localOptions = {
+            chart: {
+                type: 'column'
+            },
+            tooltip: {
+                formatter: function () {
+                    return '<div style="border: 2px solid ' + this.point.color + '; padding: 3px;">' +
+                        '&nbsp;&nbsp;' + moment(this.x).format("DD.MMM") + '<br />' +
+                        '<span style="color: ' + this.point.color + '">&#9679;&nbsp;</span>' +
+                        this.series.name + ':&nbsp; <b>' +
+                        Highcharts.numberFormat(this.y, 1) +
+                        '</b></div>';
+                }
+            },
+            xAxis: {
+//					tickInterval: 24*3600*1000,
+                plotBands: calcWeekends(data, true),
+                plotLines: calcDays(data, true),
+                max: moment().startOf('day').subtract(1, 'd').valueOf(),
+                min: dlt.valueOf(),
+                title: {
+                    text: 'Datum',
                 },
-				tooltip: {
+                minTickInterval: moment.duration(1, 'day').asMilliseconds(),
+                labels: {
                     formatter: function () {
-                        return '<div style="border: 2px solid ' + this.point.color + '; padding: 3px;">'+
-                            '&nbsp;&nbsp;'+moment(this.x).format("DD.MMM") + '<br />' +
-                            '<span style="color: ' + this.point.color + '">&#9679;&nbsp;</span>' +
-                            this.series.name + ':&nbsp; <b>' +
-                            Highcharts.numberFormat(this.y,1) +
-                            '</b></div>';
+                        return this.axis.defaultLabelFormatter.call(this);
                     }
                 },
-				xAxis: {
-//					tickInterval: 24*3600*1000,
-                    plotBands: calcWeekends(data,true),
-                    plotLines: calcDays(data,true),
-					max: moment().startOf('day').subtract(1,'d').valueOf(),
-        			min: dlt.valueOf(),
-                    title: {
-                        text: 'Datum',
-                    },
-                    minTickInterval: moment.duration(1, 'day').asMilliseconds(),
-                    labels: {
-                        formatter: function() {
-                            return this.axis.defaultLabelFormatter.call(this);
-                        }
-                    },
+            },
+            yAxis: {
+                title: {
+                    text: 'µg/m<sup>3</sup>',
+                    useHTML: true,
                 },
-				yAxis:  {
-						title: {
-							text: 'µg/m<sup>3</sup>',
-							useHTML: true,
-						},
-						type: logyaxis == true ? 'logarithmic' : 'linear',
-						max: logyaxis == true ? null : maxy,
-						min: logyaxis == true ? 1 : 0,
-//						tickAmount: 9,
-						opposite: true,
-						gridLineColor: 'lightgray',
-						plotLines : [{
-						    color: 'red', // Color value
-						    value: 50, // Value of where the line will appear
-						    width: 2, // Width of the line
-						    label: {
-						    	useHTML: true,
-						    	text : 'Grenzwert 50µg/m<sup>3</sup>',
-						    	y: -10,
-						    	align: 'center',
-						    	style : { color: 'red'},
-						    },
-							zIndex: 8,
-						},{
-                            color: 'blue', // Color value
-                            value: maxP10, // Value of where the line will appear
-                            width: 1, // Width of the line
-                            label: {
-                                useHTML: true,
-                                text : 'max. Wert P10: '+ maxP10.toFixed(0) + 'µg/m<sup>3</sup>',
-                                y: -10,
-                                align: 'center',
-                                style : { color: 'blue'},
-                            },
-                            zIndex: 8,
-                        }],
-					},
-				series:  [
-					         {
-					        	 name: 'P10',
-					        	 data: series1,
-//					        	 type: 'column',
-					        	 color: 'blue',
-//					        	 dataLabels: {
-//					        		 rotation: -90,
-//					        		 color: '#fff',
-//					        		 enabled: true,
-//					        		 format: '{y:.1f}',
-//					        		 align: 'right',
-//					        		 x: 0,
-//					        		 y: 10,
-//					        	 },
-//					             pointPadding: 0.3,
-					         },
-					         {
-					        	 name: 'P2.5',
-					        	 data: series2,
-//					        	 type: 'column',
-//								 color:'red',
-//					        	 dataLabels: {
-//					        		 rotation: -90,
-//					        		 color: '#fff',
-//					        		 enabled: true,
-//					        		 format: '{y:.1f}',
-//					        		 align: 'right',
-//					        		 x: 0,
-//					        		 y: 10,
-//					        	 },
-//					             pointPadding: 0.4,
-					         },
-					         ],
-			plotOptions:  {
-				series: 
-				{
-					animation: false,
-//					pointWidth: 5,
-					groupPadding: 0.1,
-//					pointPlacement: 'between',
-//					grouping: false,
-				},
-			    column: {
-			         pointPadding: 0,
-			    //     borderWidth: 0,
-			    //     groupPadding: 0,
-			    //     shadow: false
-			    }
-			},
-			title: {
+                type: logyaxis == true ? 'logarithmic' : 'linear',
+                max: logyaxis == true ? null : maxy,
+                min: logyaxis == true ? 1 : 0,
+                opposite: true,
+                gridLineColor: 'lightgray',
+                plotLines: [
+                    plotMaxLines(50, 'red', 'Grenzwert P10', 'µg/m<sup>3</sup>', -5, 'left'),
+                    plotMaxLines(25, 'red', 'Grenzwert P2.5', 'µg/m<sup>3</sup>', -5, 'left'),
+                    plotMaxLines(maxP10.toFixed(0), 'blue', 'max. Wert P10:', 'µg/m<sup>3</sup>', -5, 'center'),
+                ],
+            },
+            series: [
+                {
+                    name: 'P10',
+                    data: series1,
+                    color: 'blue',
+                },
+                {
+                    name: 'P2.5',
+                    data: series2,
+                },
+            ],
+            plotOptions: {
+                series:
+                    {
+                        animation: false,
+                        groupPadding: 0.1,
+                    },
+                column: {
+                    pointPadding: 0,
+                }
+            },
+            title: {
                 text: "Feinstaub Tagesmittelwerte",
             },
-            subtitle:{
-				text: 'Tagesmittelwert jeweils von 0h00 bis 23h59'
-			},
-		}
+            subtitle: {
+                text: 'Tagesmittelwert jeweils von 0h00 bis 23h59'
+            },
+        };
         options.chart.zoomType = 'x';
 
 		$.extend(true,options,localOptions);
@@ -2004,32 +1975,10 @@ function createGlobObtions() {
                     opposite: true,
                     tickAmount: 5,
                     gridLineColor: 'lightgray',
-                    plotLines : [{
-                        color: 'red', // Color value
-                        value: tmax, // Value of where the line will appear
-                        width: 1, // Width of the line
-                        label: {
-                            useHTML: true,
-                            text : 'Höchsttemperatur ' + tmax + '°C',
-                            y: -10,
-                            align: 'center',
-                            style : { color: 'red'},
-                        },
-                        zIndex: 8,
-                    },
-                     {
-                        color: 'blue', // Color value
-                        value: tmin, // Value of where the line will appear
-                        width: 1, // Width of the line
-                        label: {
-                            useHTML: true,
-                            text : 'Tiefsttemperatur ' + tmin + '°C',
-                            y: 20,
-                            align: 'center',
-                            style : { color: 'blue'},
-                        },
-                        zIndex: 8,
-                    }]
+                    plotLines : [
+                        plotMaxLines(tmax, 'red', 'Höchsttemperatur', '°C',  -5, 'center'),
+                        plotMaxLines(tmin, 'blue', 'Tiefsttemperatur', '°C', 10, 'center'),
+                        ],
                 }],
 			};
 
