@@ -267,6 +267,9 @@ async function getDayData(db, sensorid, sensorname, altitude, st, avg, live, spe
                             docs.splice(i, 1);
                         }
                     }
+                    if (docs.length == 0) {
+                        return {'docs': [], 'minmax': {} };
+                    }
                     let x = await util.calcMovingAverage(db, sensorid, docs, avg, altitude, false);
                     return {'docs': x.THP,
                     'minmax': await calcMinMaxAvgBME(db, sensorid, docs)};
@@ -552,13 +555,18 @@ function calcMinMaxAvgDHT(data) {
             h.push(data[i].humidity);
         }
     }
-    return {
-        'temp_max': mathe.max(t),
-        'humi_max': mathe.max(h),
-        'temp_min': mathe.min(t),
-        'humi_min': mathe.min(h),
-        'temp_avg' : mathe.mean(t),
-        'humi_avg' : mathe.mean(h) };
+    let ret = {};
+    if (t.length != 0) {
+        ret.temp_max = mathe.max(t);
+        ret.temp_min = mathe.min(t);
+        ret.temp_avg = mathe.mean(t)
+    }
+    if (h.length != 0) {
+        ret.humi_max = mathe.max(h);
+        ret.humi_min = mathe.min(h);
+        ret.humi_avg = mathe.mean(h)
+    }
+    return ret;
 }
 
 
@@ -627,6 +635,10 @@ async function getStatistics(db,sensorid) {
 
     // get aktual value
     let erg  = await collection.findOne({},{sort:{datetime:-1}})
+    if (!erg.hasOwnProperty('P1')) {
+        console.log("No P1 Sensor");
+        return null;
+    }
     ret.p10 = erg.P1;
     ret.p25 = erg.P2;
 
@@ -653,6 +665,9 @@ async function getStatistics(db,sensorid) {
                 }
             ]
         ). toArray();
+        if (erg.length == 0) {
+            continue;
+        }
         ret['p10_'+Avgs[i].nameD] = parseFloat(erg[0].std1.toFixed(2));
         ret['p10_'+Avgs[i].nameA] = parseFloat(erg[0].avg1.toFixed(2));
         ret['p10_'+Avgs[i].nameM] = parseFloat(erg[0].max1.toFixed(2));

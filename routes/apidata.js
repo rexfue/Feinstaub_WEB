@@ -420,6 +420,9 @@ async function  getAPIdataTown(db, town, avg, span, dt, res) {
     // get sensor numbers from town-sensor-file
     let sensors = [];
     let tw = town.toLowerCase();
+    if(tw.startsWith('xx')) {
+        return {sid:town, avg: 333, span: span, start: dt, count: 0, sensordata: []};
+    }
     let data = fs.readFileSync(tw+'.txt');
     sensors = JSON.parse(data);
 

@@ -183,10 +183,12 @@ $(document).ready(function() {
         title: 'Statistik',
         open:
             function() {
-                $('#page-mask').css('visibility', 'visible');
+                $('#page-mask').css('visibility', 'hidden');
+                $('#dialogStatistk').css('visibility', 'visible');
                 $(this).load('/fsdata/statistik', function () {
                     buildStatistik(aktsensorid);
                 });
+                $('#dialogStatistk').css('visibility', 'visible');
             },
         buttons: [
             {
@@ -422,7 +424,7 @@ $(document).ready(function() {
                 alert("Fehler <br />" + err);						// if error, show it
             } else {
                 if ((data == null) || (data.length == 0)) {
-                    showError(2, "No data at statistics ", aktsensorid);
+                    showError(4, "No data at statistics ", aktsensorid);
                 } else {
                     $('#stat_sid').text(sid);
                     $('#stat_table').append("<tbody><tr>" +
@@ -722,6 +724,9 @@ $(document).ready(function() {
             }
         } else if (err == 3) {
             errtxt = "Sensor Nr. " + id + " ist ein Geigerzähler-Sensor!";
+        } else if (err == 4) {
+            dialogStatistik.dialog("close");
+            errtxt = `Der Sensor ${id} ist kein Feinstaub-Sensor`;
         }
         $('#errorDialog').text(errtxt);
         dialogError.dialog("open");
