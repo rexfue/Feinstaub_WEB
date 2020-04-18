@@ -1421,7 +1421,17 @@ function createGlobObtions() {
 					.attr({
 						zIndex: 5,
 					}).add();
-/*                if(datas.docs.length == 0) {
+/*                let ndMarker = chart.renderer.label(
+                    "Leider z.Zt. keine Daten von sensor.community !",
+                    200,
+                    150,'rect',0,0,true)
+                    .css({
+                        fontSize: '20pt',
+                        color: 'red'})
+                    .attr({
+                        zIndex: 10
+                    }). add();
+*//*                if(datas.docs.length == 0) {
                 	var labeText = "";
                     var errtext = chart.renderer.label(
                         errorTafel_0,

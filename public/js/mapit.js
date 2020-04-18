@@ -57,6 +57,22 @@ async function initMap() {												// Map initialisieren
 
     trafficLayer = new google.maps.TrafficLayer();
 
+/*    var myTitle = document.createElement('h3');
+    myTitle.style.color = 'red';
+    myTitle.style.background = 'white';
+    myTitle.innerHTML = 'Leider z.Zt. keine Daten von sensor.community';
+    var myTextDiv = document.createElement('div');
+    myTextDiv.appendChild(myTitle);
+
+    map.controls[google.maps.ControlPosition.CENTER].push(myTextDiv);
+*/
+    map.data.setStyle({
+        fillOpacity: 0,
+        strokeColor: "#FF00AA",
+        strokeOpacity: .7,
+        strokeWeight: 4
+    });
+    map.data.loadGeoJson('frankfurt.geojson');
 
 /* Autocenter via geoloc  -  geht nur mit https !!
     var infoWindow = new google.maps.InfoWindow({map: map});
