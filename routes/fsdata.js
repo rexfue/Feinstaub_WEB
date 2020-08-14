@@ -75,16 +75,16 @@ async function getSensorProperties(db,sid) {
     let properties = await coll.findOne({_id: sid});
     if(properties == null) return null;
     let alarm = false;
-    if(properties.location[properties.location.length-1].address.city == 'Stuttgart') {
-        try {
-            alarm = await checkFeinstaubAlarm();
-            console.log('ALARM:', alarm);
-        }
-        catch(e) {
-            alarm = false;
-            console.log("Problems with  'CheckFeinstaubAlarm()'");
-        }
-    }
+    // if(properties.location[properties.location.length-1].address.city == 'Stuttgart') {
+    //     try {
+    //         alarm = await checkFeinstaubAlarm();
+    //         console.log('ALARM:', alarm);
+    //     }
+    //     catch(e) {
+    //         alarm = false;
+    //         console.log("Problems with  'CheckFeinstaubAlarm()'");
+    //     }
+    // }
     properties.alarm = alarm;
     sensorEntries[0]['name'] = properties.name;
     let mustbeobject = false;

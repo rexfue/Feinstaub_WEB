@@ -45,7 +45,7 @@ router.get('/getaktdata/', function (req, res) {
     var lastDate = 0;
     let loc;
 //    console.log("fetching data ");
-    if(poly.length != 0) {
+    if (poly.length != 0) {
         loc = {
             location: {
                 $geoWithin: {
@@ -57,7 +57,7 @@ router.get('/getaktdata/', function (req, res) {
 
             }
         }
-        } else {
+    } else {
         loc = {
             location: {
                 $geoWithin: {

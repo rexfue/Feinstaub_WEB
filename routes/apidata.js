@@ -400,7 +400,7 @@ async function getAPITN (dbase,sensors,mavg,dauer,start,end,gstart,town) {
 //      db:     Mongo-Database
 //      town:   name of town
 //      avg:    time over that to build the average [minutes]
-//      span:   duration for the data [hours]
+//      span:   duration for the data [hours
 //      dt:     starting point of 'span'
 //      res:    http-object to send result
 //

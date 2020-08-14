@@ -1854,8 +1854,9 @@ function createGlobObtions() {
 		$.extend(true,options,localOptions);
 
 		// Do the PLOT
-		var ch = $('#placeholderFS_3').highcharts(options);
-//        ch.renderer.text("Sensor-Nr 141", 10, 10).add();
+        let chr = Highcharts.chart($('#placeholderFS_3')[0],options,function(chart) {
+            addSensorID2chart(chart, sensor);
+        });
 	};
 
 	var PlotYearTHP = function(what,dat1, dat2,sensor,live) {
@@ -2006,7 +2007,10 @@ function createGlobObtions() {
         options.chart.zoomType = 'x';
 
 		$.extend(true,options,opts);
-		$('#placeholderTHP_3').highcharts(options);
+        var chr = Highcharts.chart($('#placeholderTHP_3')[0],options,function(chart) {
+            addSensorID2chart(chart, sensor);
+        }) ;
+//        $('#placeholderTHP_3').highcharts(options);
 	};
 
 	
