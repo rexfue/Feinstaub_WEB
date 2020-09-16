@@ -376,8 +376,8 @@ $(document).ready(function() {
 				showError(2,"No data at korrelation ", aktsensorid);
 //					return -1;
             } else {
-                if (data.name.startsWith('Radia')) {
-                    showError(3,"This is a Radiation-Sensor", aktsensorid);
+                if ((data.name.startsWith('Radia')) || (data.name.startsWith('Laerm'))){
+                    showError(4,"This no PM sensor", aktsensorid);
                     return -1;
                 }
                 korrelation = data;
