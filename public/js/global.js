@@ -792,7 +792,7 @@ $(document).ready(function() {
         let korridx = korrelation.othersensors.findIndex( function(x) {
         	return x.sid == aktsensorid;
         });
-        korridx &= 0xFFFE;
+        // korridx &= 0xFFFE;
 
 //		for(korridx=0; korridx<count; korridx++) {
 //			if (aktsensorid == korrelation.othersensors[korridx].sid) {
@@ -1645,32 +1645,32 @@ function createGlobObtions() {
 			tickAmount: 11,
 		};
 
-		var mitBMP=false;
-        if((typeof dataB !== 'undefined') && (typeof dataB[0].press_mav !== 'undefined')) {
-        	mitBMP=true;
-        }
-        if((data.length != 0) && (typeof data[0].press_mav !== 'undefined')) {
-            mitBMP = true;
-        }
-		options.series = [];
-		options.yAxis = [];
-		options.series[0] = series_temp;
-		options.series[1] = series_feucht;
-        options.title.text = 'Temperatur und Feuchte über 1 Tag';
-        options.subtitle.text = '10min - gleitende Mittelwerte';
-		if (mitBMP) {
+        options.series = [];
+        options.yAxis = [];
+        options.series[0] = series_temp;
+        options.yAxis[0] = yAxis_temp;
+        options.series[1] = series_feucht;
+        options.yAxis[1] = yAxis_hum;
+        let title_day = 'Temperatur und Feuchte über 1 Tag';
+        let title_week = 'Temperatur und Feuchte über 1 Woche';
+        if(sensor.name.startsWith('BME')) {
+            title_day = 'Temperatur / Feuchte / Luftdruck über 1 Tag';
+            title_week = 'Temperatur / Feuchte / Luftdruck über 1 Woche';
+            series_druck.yAxis = 2;
             options.series[2] = series_druck;
             options.yAxis[2] = yAxis_press;
-            options.title.text = 'Temperatur / Feuchte / Luftdruck über 1 Tag';
+        } else if (sensor.name.startsWith('BMP')) {
+            title_day = 'Temperatur / Luftdruck über 1 Tag';
+            title_week = 'Temperatur / Luftdruck über 1 Woche';
+            series_druck.yAxis = 1;
+            options.series[1] = series_druck;
+            options.yAxis[1] = yAxis_press;
         }
-		options.yAxis[0] = yAxis_temp;
-		options.yAxis[1] = yAxis_hum;
+        options.title.text = title_day;
+        options.subtitle.text = '10min - gleitende Mittelwerte';
 		options.chart.zoomType = 'x';
 		if (what == 'oneweek'){
-			options.title.text = 'Temperatur und Feuchte über 1 Woche';
-            if (mitBMP) {
-                options.title.text = 'Temperatur / Feuchte / Luftdruck über 1 Woche';
-            }
+			options.title.text = title_week;
 			options.xAxis.tickInterval = 3600*6*1000;
             options.xAxis.plotBands = calcWeekends(data,false);
             options.xAxis.plotLines = calcDays(data,false);
