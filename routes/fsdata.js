@@ -118,6 +118,7 @@ async function getSensorProperties(db,sid) {
     return properties;
 }
 
+/*
 // Feinstaubalarm in Stuttgart cjecken
 function checkFeinstaubAlarm() {
     var p = new Promise(function (resolve,reject) {
@@ -137,6 +138,7 @@ function checkFeinstaubAlarm() {
     });
     return p;
 }
+*/
 
 /* für den übergebenen Sensor das Datum des ältesten Eintrages übergeben
  */
@@ -247,12 +249,12 @@ async function getDayData(db, sensorid, sensorname, altitude, st, avg, live, spe
                     let x = await util.calcMovingAverage(db, sensorid, docs, avg,  0, false);
                     let y = calcMinMaxAvgSDS(docs, false);
                     return {'docs': x.PM, 'maxima': y};
-                } else if (sensorname == "DHT22") {
+                } else if ((sensorname == "DHT22") || (sensorname == "SHT35")) {
                     let x = await util.calcMovingAverage(db, sensorid, docs, avg,  0, false);
                     return {'docs': x.THP, 'minmax': calcMinMaxAvgDHT(docs)};
-                } else if (sensorname == "BMP180") {
+                } else if ((sensorname == "BMP180") || (sensorname == "BMP280")) {
                     for ( let i=docs.length-1; i>=0; i--) {
-                        if ((docs[i].humidity == undefined) || (docs[i].temperature == undefined)) {
+                        if ((docs[i].pressure == undefined) || (docs[i].temperature == undefined)) {
                             docs.splice(i, 1);
                         }
                     }
@@ -317,10 +319,10 @@ async function getWeekData(db, sensorid, sensorname, altitude , st, live) {
         if (isPM(sensorname)) {
             let x = await util.calcMovingAverage(db, sensorid, docs, 1440, false);
             return ({'docs': x.PM, 'maxima': calcMinMaxAvgSDS(x.PM, true)});
-        } else if (sensorname == "DHT22") {
+        } else if ((sensorname == "DHT22")  || (sensorname == "SHT35")) {
             let x = await util.calcMovingAverage(db, sensorid, docs, 10, false);
             return ({'docs': x.THP, 'minmax': calcMinMaxAvgDHT(docs)});
-        } else if (sensorname == "BMP180") {
+        } else if ((sensorname == "BMP180")  || (sensorname == "BMP280")) {
             let x = await util.calcMovingAverage(db, sensorid, docs, 10, false);
             return ({'docs': x.THP, 'minmax': await calcMinMaxAvgBMP(db, sensorid, docs)});
         } else if (sensorname == "BME280") {
@@ -380,7 +382,7 @@ function getYearData(db,sensorid,sensorname, st,what) {
 //                        console.log("Dauer SDS:", new Date() - stt)
                         resolve({'docs': docs});
                     });
-                } else if (sensorname == 'DHT22') {
+                } else if ((sensorname == 'DHT22')  || (sensorname == 'SHT35')) {
                     cursor = collection.aggregate([
                         {$sort: sorting},
                         {$match: datRange},
@@ -403,7 +405,9 @@ function getYearData(db,sensorid,sensorname, st,what) {
 //                        console.log("Dauer DHT:", new Date() - stt)
                         resolve({'docs': docs, 'maxima': {'tmax': max, 'tmin': min}});
                     });
-                } else if ((sensorname == 'BMP180') || (sensorname == 'BME280')) {
+                } else if ((sensorname == 'BMP180')
+                    || (sensorname == 'BME280')
+                    || (sensorname == "BMP280")) {
                     cursor = collection.aggregate([
                         {$sort: sorting},
                         {$match: datRange},
@@ -588,6 +592,7 @@ async function calcMinMaxAvgBMP(db, sid, data) {
         'temp_avg': mathe.mean(t), 'press_avg': mathe.mean(p)
     };
 }
+
 
 async function calcMinMaxAvgBME(db, sid, data) {
     var t = [], h = [], p = [], sumt = 0;
