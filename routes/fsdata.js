@@ -105,15 +105,17 @@ async function getSensorProperties(db,sid) {
         sensorEntries[j] = e;
         j++;
     }
-    sensorEntries.sort(function (a, b) {
-        if (a.sid < b.sid) {
-            return -1;
-        }
-        if (a.sid > b.sid) {
-            return 1;
-        }
-        return 0;
-    });
+    if(sensorEntries[0].sid != 2055) { // <<<<<<<<<<< schwerer böser HACK !!!!!
+        sensorEntries.sort(function (a, b) {
+            if (a.sid < b.sid) {
+                return -1;
+            }
+            if (a.sid > b.sid) {
+                return 1;
+            }
+            return 0;
+        });
+    }
     properties.othersensors = sensorEntries;
     return properties;
 }

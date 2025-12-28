@@ -322,7 +322,20 @@ $(document).ready(function() {
         modat: true,
     });
 
-
+    var dialogEnde = $('#endeDialog').dialog({
+        autoOpen: false,
+        width: 300,
+        position: {my:'center', at: 'top+100px', of:window},
+        open: function() {
+            $('#page-mask').css('visibility','visible');
+        },
+        close: function() {
+            $('#page-mask').css('visibility','hidden');
+            $('#btnHelp').css('background','#0099cc');
+        },
+        title: "INFO",
+        modal: true,
+    });
 
     $('#selnewday').datepicker( $.datepicker.regional[ "de" ] );
 

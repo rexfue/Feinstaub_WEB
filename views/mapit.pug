@@ -7,6 +7,14 @@ block content
         var allmap = '#{showAllMap}';
         var csid = '#{csensor}';
 
+    // Modal Popup
+    #infoModal.modal
+        .modal-content
+            h2 Information
+            p Willkommen zur Feinstaub-Anwendung!
+            p Hier können Sie die Feinstaubdaten verschiedener Sensoren visualisieren und analysieren.
+            button#modalOkBtn.btn.btn-primary OK
+
     header
         h2#h1name Feinstaub-Map
         h2#h1uhr
@@ -26,3 +34,24 @@ block content
     #dialogFehlList
     #page-mask
 
+    script.
+        // Modal Popup beim Laden anzeigen
+        window.addEventListener('DOMContentLoaded', function() {
+            var modal = document.getElementById('infoModal');
+            var okBtn = document.getElementById('modalOkBtn');
+            
+            // Modal anzeigen
+            modal.style.display = 'block';
+            
+            // Modal schließen bei OK-Click
+            okBtn.onclick = function() {
+                modal.style.display = 'none';
+            }
+            
+            // Modal schließen bei Click außerhalb
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = 'none';
+                }
+            }
+        });

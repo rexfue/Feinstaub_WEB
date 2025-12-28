@@ -3,17 +3,18 @@
   <component name="ChangeListManager">
     <list default="true" id="c9bf19e4-b272-49ec-802f-3c927b97b456" name="Default" comment="js/mapit.js&#10;   - added frankfurt polygon&#10;   &#10;Dockerfile_fst-web&#10;   - use newest node&#10;   &#10;package[_web].json&#10;   - version and date">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app.js" beforeDir="false" afterPath="$PROJECT_DIR$/app.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package_web.json" beforeDir="false" afterPath="$PROJECT_DIR$/package_web.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/js/global.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/js/global.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/routes/apidata.js" beforeDir="false" afterPath="$PROJECT_DIR$/routes/apidata.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/routes/fsdata.js" beforeDir="false" afterPath="$PROJECT_DIR$/routes/fsdata.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/routes/mapdata.js" beforeDir="false" afterPath="$PROJECT_DIR$/routes/mapdata.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ComposerSettings">
+    <execution />
   </component>
   <component name="CreatePatchCommitExecutor">
     <option name="PATCH_PATH" value="" />
@@ -38,7 +39,7 @@
     </option>
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="master" />
+        <entry key="$PROJECT_DIR$" value="develop" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -55,23 +56,13 @@
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent">
-    <property name="Git.Branch.Popup.ShowAllRemotes" value="true" />
-    <property name="HbShouldOpenHtmlAsHb" value="" />
-    <property name="JavaScriptWeakerCompletionTypeGuess" value="true" />
-    <property name="SHARE_PROJECT_CONFIGURATION_FILES" value="true" />
-    <property name="ToolWindowDebug.ShowToolbar" value="false" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="js-jscs-nodeInterpreter" value="/usr/local/bin/node" />
-    <property name="js.eslint.eslintPackage" value="" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/views" />
-    <property name="list.type.of.created.stylesheet" value="CSS" />
-    <property name="nodejs_interpreter_path" value="/usr/local/bin/node" />
     <property name="nodejs_package_manager_path" value="npm" />
-    <property name="settings.editor.selected.configurable" value="project.propVCSSupport.Mappings" />
-    <property name="two.files.diff.last.used.file" value="$PROJECT_DIR$/../Geiger_WEB/routes/mapdata.js" />
+    <property name="vue.rearranger.settings.migration" value="true" />
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
       <recent name="$PROJECT_DIR$/views" />
       <recent name="$PROJECT_DIR$/public/js" />
       <recent name="$PROJECT_DIR$/public" />
@@ -333,34 +324,28 @@
       <workItem from="1596535076318" duration="3199000" />
       <workItem from="1597132587573" duration="512000" />
       <workItem from="1597381153337" duration="1022000" />
-    </task>
-    <task id="LOCAL-00059" summary="public/ls/global.js&#10;   - put date under time&#10;&#10;routes/fdata.js&#10;   - in moths graphics only plot until 'yesterday'&#10;      &#10;package.json&#10;   - version number and date">
-      <created>1518077260366</created>
-      <option name="number" value="00059" />
-      <option name="presentableId" value="LOCAL-00059" />
-      <option name="project" value="LOCAL" />
-      <updated>1518077260367</updated>
-    </task>
-    <task id="LOCAL-00060" summary="public/ls/global.js&#10;   - if there are no data, plot chart without lines and without error info">
-      <created>1518439579353</created>
-      <option name="number" value="00060" />
-      <option name="presentableId" value="LOCAL-00060" />
-      <option name="project" value="LOCAL" />
-      <updated>1518439579353</updated>
-    </task>
-    <task id="LOCAL-00061" summary="public/js/global.js&#10;   - immer beide Sensoren immer inder Reihefolge SDS - DHT anzeigen&#10;   - y-Achste für Temperatur etwas Automatik verpasst&#10;&#10;routes/fsdata.js&#10;   - min/max für temp etc immer mitsenden&#10;   - othersensors - Auswertung an dias neue Layout angepasst">
-      <created>1519999341737</created>
-      <option name="number" value="00061" />
-      <option name="presentableId" value="LOCAL-00061" />
-      <option name="project" value="LOCAL" />
-      <updated>1519999341738</updated>
-    </task>
-    <task id="LOCAL-00062" summary="routes/fsdata.,js&#10;   - jquery mit reingepackt&#10;   - Abfrage wg. Feinstaubalarem berichtigt&#10;   - Date älter 1 Monat via CSV holen">
-      <created>1520154456942</created>
-      <option name="number" value="00062" />
-      <option name="presentableId" value="LOCAL-00062" />
-      <option name="project" value="LOCAL" />
-      <updated>1520154456942</updated>
+      <workItem from="1597492078154" duration="46000" />
+      <workItem from="1597561630921" duration="221000" />
+      <workItem from="1597909057125" duration="7000" />
+      <workItem from="1599048652133" duration="2102000" />
+      <workItem from="1600151832544" duration="1449000" />
+      <workItem from="1600239300566" duration="8956000" />
+      <workItem from="1600720449099" duration="617000" />
+      <workItem from="1604593846767" duration="595000" />
+      <workItem from="1604860649058" duration="931000" />
+      <workItem from="1605718314563" duration="580000" />
+      <workItem from="1606498251552" duration="4030000" />
+      <workItem from="1606578465437" duration="92000" />
+      <workItem from="1615989184685" duration="619000" />
+      <workItem from="1616095692339" duration="301000" />
+      <workItem from="1616225349098" duration="883000" />
+      <workItem from="1637755177111" duration="3733000" />
+      <workItem from="1650179276999" duration="51000" />
+      <workItem from="1650179386939" duration="92000" />
+      <workItem from="1650179858904" duration="27000" />
+      <workItem from="1650179906518" duration="66000" />
+      <workItem from="1651651073207" duration="2074000" />
+      <workItem from="1651744415784" duration="5000" />
     </task>
     <task id="LOCAL-00063" summary="pulic/css/style.css&#10;   - format für datumtxt  (wird aber nicht verwendet)&#10;   &#10;public/js/global.js&#10;   - löschgen von local storage nicht mehr&#10;   &#10;routes/fsdata.js&#10;   - Alarmauswertung nun OK">
       <created>1520175077372</created>
@@ -677,7 +662,35 @@
       <option name="project" value="LOCAL" />
       <updated>1587214694904</updated>
     </task>
-    <option name="localTasksCounter" value="108" />
+    <task id="LOCAL-00108" summary="build_and_copy.sh&#10;   - same as geiger-web">
+      <created>1597397124347</created>
+      <option name="number" value="00108" />
+      <option name="presentableId" value="LOCAL-00108" />
+      <option name="project" value="LOCAL" />
+      <updated>1597397124347</updated>
+    </task>
+    <task id="LOCAL-00109" summary="js/global.js&#10;   - show BMP280 and SHT35 sensors&#10;&#10;routes/fasdata.js&#10;   - also enable these sensors&#10;      &#10;Dockerfile_fst-web&#10;   - use newest node&#10;&#10;views/index.pug&#10;   - dont show 'feinstaubalarm'&#10;      &#10;build_and_copy.sh&#10;   - new version like all others&#10;         &#10;package[_web].json&#10;   - version and date">
+      <created>1600262323091</created>
+      <option name="number" value="00109" />
+      <option name="presentableId" value="LOCAL-00109" />
+      <option name="project" value="LOCAL" />
+      <updated>1600262323092</updated>
+    </task>
+    <task id="LOCAL-00110" summary="js/global.js&#10;   - alert, if sensor is no PM sensor&#10;   &#10;.gitignore&#10;   - added&#10;   &#10;package[_web].json&#10;   - version and date">
+      <created>1600264526630</created>
+      <option name="number" value="00110" />
+      <option name="presentableId" value="LOCAL-00110" />
+      <option name="project" value="LOCAL" />
+      <updated>1600264526631</updated>
+    </task>
+    <task id="LOCAL-00111" summary="js/mapit.js&#10;   - added frankfurt polygon&#10;   &#10;Dockerfile_fst-web&#10;   - use newest node&#10;   &#10;package[_web].json&#10;   - version and date">
+      <created>1600326388603</created>
+      <option name="number" value="00111" />
+      <option name="presentableId" value="LOCAL-00111" />
+      <option name="project" value="LOCAL" />
+      <updated>1600326388603</updated>
+    </task>
+    <option name="localTasksCounter" value="112" />
     <servers />
   </component>
   <component name="TodoView">
@@ -707,14 +720,7 @@
       <map>
         <entry key="MAIN">
           <value>
-            <State>
-              <option name="COLUMN_WIDTH">
-                <map>
-                  <entry key="2" value="17" />
-                  <entry key="3" value="16" />
-                </map>
-              </option>
-            </State>
+            <State />
           </value>
         </entry>
       </map>
@@ -736,10 +742,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="marker to test" />
-    <MESSAGE value="Anpassungen an leaflet" />
-    <MESSAGE value="API for cities added&#10;&#10;routes/apidata.js&#10;   - Cities API added&#10;   &#10;package_[tst|web].json&#10;   - version and dat" />
-    <MESSAGE value="Changes in index.html for rexfue.de&#10;Feinstaub-API.pdf - newest Version" />
     <MESSAGE value="docker-compose.yml updated" />
     <MESSAGE value="public/js/mapit.js&#10;   - fetch properties data via apüi on localhost&#10;   &#10;routes/apidata.js&#10;   - return latest location of property at /api/getprops" />
     <MESSAGE value="package.json&#10;   - version und date (2018-11-30)" />
@@ -761,105 +763,17 @@
     <MESSAGE value="public/scc/style.css&#10;   - set width of all buttons to 18%&#10;   - set width of traffic button to 200px &#10;   &#10;public/js/global.js&#10;   - limit lines now as funktion&#10;   - added P2.5 limit line&#10;   &#10;public/help.html&#10;   - explain limit lines&#10;   &#10;public/helpmap.html&#10;   - Delete reference to problem sensors&#10;&#10;package[_web].json&#10;   - date and version" />
     <MESSAGE value="public/global.js&#10;   - bei Statistik-Aufruf melden, wenn kein Feinstaub-Sensor&#10;   &#10;routes/apidata.js&#10;   - wenn mit sid=xxx aufgerufen, sofort abbrechen&#10;   &#10;routes/fsdata.js&#10;   - diverse Fehler-Abfangs" />
     <MESSAGE value="public/js/mapit.js&#10;   - added frankfurt polygon&#10;&#10;public&#10;   - added frankfurt.geojson&#10;      &#10;Dockerfile_fst-web&#10;   - use newest node&#10;   &#10;package[_web].json&#10;   - version and date" />
-    <option name="LAST_COMMIT_MESSAGE" value="public/js/mapit.js&#10;   - added frankfurt polygon&#10;&#10;public&#10;   - added frankfurt.geojson&#10;      &#10;Dockerfile_fst-web&#10;   - use newest node&#10;   &#10;package[_web].json&#10;   - version and date" />
+    <MESSAGE value="build_and_copy.sh&#10;   - same as geiger-web" />
+    <MESSAGE value="js/global.js&#10;   - show BMP280 and SHT35 sensors&#10;&#10;routes/fasdata.js&#10;   - also enable these sensors&#10;      &#10;Dockerfile_fst-web&#10;   - use newest node&#10;&#10;views/index.pug&#10;   - dont show 'feinstaubalarm'&#10;      &#10;build_and_copy.sh&#10;   - new version like all others&#10;         &#10;package[_web].json&#10;   - version and date" />
+    <MESSAGE value="js/global.js&#10;   - alert, if sensor is no PM sensor&#10;   &#10;.gitignore&#10;   - added&#10;   &#10;package[_web].json&#10;   - version and date" />
+    <MESSAGE value="js/mapit.js&#10;   - added frankfurt polygon&#10;   &#10;Dockerfile_fst-web&#10;   - use newest node&#10;   &#10;package[_web].json&#10;   - version and date" />
+    <option name="LAST_COMMIT_MESSAGE" value="js/mapit.js&#10;   - added frankfurt polygon&#10;   &#10;Dockerfile_fst-web&#10;   - use newest node&#10;   &#10;package[_web].json&#10;   - version and date" />
   </component>
   <component name="WindowStateProjectService">
-    <state x="100" y="100" width="2360" height="1240" key="DiffContextDialog" timestamp="1597396401803">
+    <state x="968" y="463" key="#com.intellij.openapi.updateSettings.impl.PluginUpdateInfoDialog" timestamp="1650179314951">
       <screen x="0" y="0" width="2560" height="1440" />
     </state>
-    <state x="100" y="100" width="2360" height="1240" key="DiffContextDialog/0.0.2560.1440/2560.413.1680.1027@0.0.2560.1440" timestamp="1597396401803" />
-    <state width="2518" height="314" key="GridCell.Tab.0.bottom" timestamp="1597396526305">
-      <screen x="0" y="0" width="2560" height="1440" />
-    </state>
-    <state width="2518" height="314" key="GridCell.Tab.0.bottom/0.0.2560.1440/2560.390.1680.1050@0.0.2560.1440" timestamp="1597396526305" />
-    <state width="2518" height="314" key="GridCell.Tab.0.bottom/0.0.2560.1440/2560.413.1680.1027@0.0.2560.1440" timestamp="1596639765445" />
-    <state width="2518" height="314" key="GridCell.Tab.0.bottom/0.23.2560.1417/2560.413.1680.1027@0.23.2560.1417" timestamp="1596790590668" />
-    <state width="2518" height="314" key="GridCell.Tab.0.center" timestamp="1597396526300">
-      <screen x="0" y="0" width="2560" height="1440" />
-    </state>
-    <state width="2518" height="314" key="GridCell.Tab.0.center/0.0.2560.1440/2560.390.1680.1050@0.0.2560.1440" timestamp="1597396526300" />
-    <state width="2518" height="314" key="GridCell.Tab.0.center/0.0.2560.1440/2560.413.1680.1027@0.0.2560.1440" timestamp="1596639765441" />
-    <state width="2518" height="314" key="GridCell.Tab.0.center/0.23.2560.1417/2560.413.1680.1027@0.23.2560.1417" timestamp="1596790590665" />
-    <state width="2518" height="314" key="GridCell.Tab.0.left" timestamp="1597396526298">
-      <screen x="0" y="0" width="2560" height="1440" />
-    </state>
-    <state width="2518" height="314" key="GridCell.Tab.0.left/0.0.2560.1440/2560.390.1680.1050@0.0.2560.1440" timestamp="1597396526298" />
-    <state width="2518" height="314" key="GridCell.Tab.0.left/0.0.2560.1440/2560.413.1680.1027@0.0.2560.1440" timestamp="1596639765437" />
-    <state width="2518" height="314" key="GridCell.Tab.0.left/0.23.2560.1417/2560.413.1680.1027@0.23.2560.1417" timestamp="1596790590664" />
-    <state width="2518" height="314" key="GridCell.Tab.0.right" timestamp="1597396526303">
-      <screen x="0" y="0" width="2560" height="1440" />
-    </state>
-    <state width="2518" height="314" key="GridCell.Tab.0.right/0.0.2560.1440/2560.390.1680.1050@0.0.2560.1440" timestamp="1597396526303" />
-    <state width="2518" height="314" key="GridCell.Tab.0.right/0.0.2560.1440/2560.413.1680.1027@0.0.2560.1440" timestamp="1596639765443" />
-    <state width="2518" height="314" key="GridCell.Tab.0.right/0.23.2560.1417/2560.413.1680.1027@0.23.2560.1417" timestamp="1596790590667" />
-    <state width="2518" height="314" key="GridCell.Tab.1.bottom" timestamp="1597396526045">
-      <screen x="0" y="0" width="2560" height="1440" />
-    </state>
-    <state width="2518" height="314" key="GridCell.Tab.1.bottom/0.0.2560.1440/2560.390.1680.1050@0.0.2560.1440" timestamp="1597396526045" />
-    <state width="2518" height="314" key="GridCell.Tab.1.bottom/0.0.2560.1440/2560.413.1680.1027@0.0.2560.1440" timestamp="1596640558757" />
-    <state width="2518" height="314" key="GridCell.Tab.1.bottom/0.23.2560.1417/2560.413.1680.1027@0.23.2560.1417" timestamp="1596790590676" />
-    <state width="2518" height="314" key="GridCell.Tab.1.center" timestamp="1597396526040">
-      <screen x="0" y="0" width="2560" height="1440" />
-    </state>
-    <state width="2518" height="314" key="GridCell.Tab.1.center/0.0.2560.1440/2560.390.1680.1050@0.0.2560.1440" timestamp="1597396526040" />
-    <state width="2518" height="314" key="GridCell.Tab.1.center/0.0.2560.1440/2560.413.1680.1027@0.0.2560.1440" timestamp="1596640558750" />
-    <state width="2518" height="314" key="GridCell.Tab.1.center/0.23.2560.1417/2560.413.1680.1027@0.23.2560.1417" timestamp="1596790590671" />
-    <state width="2518" height="314" key="GridCell.Tab.1.left" timestamp="1597396526038">
-      <screen x="0" y="0" width="2560" height="1440" />
-    </state>
-    <state width="2518" height="314" key="GridCell.Tab.1.left/0.0.2560.1440/2560.390.1680.1050@0.0.2560.1440" timestamp="1597396526038" />
-    <state width="2518" height="314" key="GridCell.Tab.1.left/0.0.2560.1440/2560.413.1680.1027@0.0.2560.1440" timestamp="1596640558747" />
-    <state width="2518" height="314" key="GridCell.Tab.1.left/0.23.2560.1417/2560.413.1680.1027@0.23.2560.1417" timestamp="1596790590670" />
-    <state width="2518" height="314" key="GridCell.Tab.1.right" timestamp="1597396526042">
-      <screen x="0" y="0" width="2560" height="1440" />
-    </state>
-    <state width="2518" height="314" key="GridCell.Tab.1.right/0.0.2560.1440/2560.390.1680.1050@0.0.2560.1440" timestamp="1597396526042" />
-    <state width="2518" height="314" key="GridCell.Tab.1.right/0.0.2560.1440/2560.413.1680.1027@0.0.2560.1440" timestamp="1596640558753" />
-    <state width="2518" height="314" key="GridCell.Tab.1.right/0.23.2560.1417/2560.413.1680.1027@0.23.2560.1417" timestamp="1596790590673" />
-    <state width="2518" height="314" key="GridCell.Tab.2.bottom" timestamp="1597396526054">
-      <screen x="0" y="0" width="2560" height="1440" />
-    </state>
-    <state width="2518" height="314" key="GridCell.Tab.2.bottom/0.0.2560.1440/2560.390.1680.1050@0.0.2560.1440" timestamp="1597396526054" />
-    <state width="2518" height="314" key="GridCell.Tab.2.bottom/0.23.2560.1417/2560.413.1680.1027@0.23.2560.1417" timestamp="1596790590683" />
-    <state width="2518" height="314" key="GridCell.Tab.2.center" timestamp="1597396526050">
-      <screen x="0" y="0" width="2560" height="1440" />
-    </state>
-    <state width="2518" height="314" key="GridCell.Tab.2.center/0.0.2560.1440/2560.390.1680.1050@0.0.2560.1440" timestamp="1597396526050" />
-    <state width="2518" height="314" key="GridCell.Tab.2.center/0.23.2560.1417/2560.413.1680.1027@0.23.2560.1417" timestamp="1596790590680" />
-    <state width="2518" height="314" key="GridCell.Tab.2.left" timestamp="1597396526048">
-      <screen x="0" y="0" width="2560" height="1440" />
-    </state>
-    <state width="2518" height="314" key="GridCell.Tab.2.left/0.0.2560.1440/2560.390.1680.1050@0.0.2560.1440" timestamp="1597396526048" />
-    <state width="2518" height="314" key="GridCell.Tab.2.left/0.23.2560.1417/2560.413.1680.1027@0.23.2560.1417" timestamp="1596790590678" />
-    <state width="2518" height="314" key="GridCell.Tab.2.right" timestamp="1597396526052">
-      <screen x="0" y="0" width="2560" height="1440" />
-    </state>
-    <state width="2518" height="314" key="GridCell.Tab.2.right/0.0.2560.1440/2560.390.1680.1050@0.0.2560.1440" timestamp="1597396526052" />
-    <state width="2518" height="314" key="GridCell.Tab.2.right/0.23.2560.1417/2560.413.1680.1027@0.23.2560.1417" timestamp="1596790590681" />
-    <state width="2518" height="314" key="GridCell.Tab.3.bottom" timestamp="1597396526063">
-      <screen x="0" y="0" width="2560" height="1440" />
-    </state>
-    <state width="2518" height="314" key="GridCell.Tab.3.bottom/0.0.2560.1440/2560.390.1680.1050@0.0.2560.1440" timestamp="1597396526063" />
-    <state width="2518" height="314" key="GridCell.Tab.3.bottom/0.23.2560.1417/2560.413.1680.1027@0.23.2560.1417" timestamp="1596790590689" />
-    <state width="2518" height="314" key="GridCell.Tab.3.center" timestamp="1597396526059">
-      <screen x="0" y="0" width="2560" height="1440" />
-    </state>
-    <state width="2518" height="314" key="GridCell.Tab.3.center/0.0.2560.1440/2560.390.1680.1050@0.0.2560.1440" timestamp="1597396526059" />
-    <state width="2518" height="314" key="GridCell.Tab.3.center/0.23.2560.1417/2560.413.1680.1027@0.23.2560.1417" timestamp="1596790590686" />
-    <state width="2518" height="314" key="GridCell.Tab.3.left" timestamp="1597396526056">
-      <screen x="0" y="0" width="2560" height="1440" />
-    </state>
-    <state width="2518" height="314" key="GridCell.Tab.3.left/0.0.2560.1440/2560.390.1680.1050@0.0.2560.1440" timestamp="1597396526056" />
-    <state width="2518" height="314" key="GridCell.Tab.3.left/0.23.2560.1417/2560.413.1680.1027@0.23.2560.1417" timestamp="1596790590685" />
-    <state width="2518" height="314" key="GridCell.Tab.3.right" timestamp="1597396526061">
-      <screen x="0" y="0" width="2560" height="1440" />
-    </state>
-    <state width="2518" height="314" key="GridCell.Tab.3.right/0.0.2560.1440/2560.390.1680.1050@0.0.2560.1440" timestamp="1597396526061" />
-    <state width="2518" height="314" key="GridCell.Tab.3.right/0.23.2560.1417/2560.413.1680.1027@0.23.2560.1417" timestamp="1596790590688" />
-    <state x="1079" y="461" key="VcsDiffUtil.ChangesDialog" timestamp="1597396131656">
-      <screen x="0" y="0" width="2560" height="1440" />
-    </state>
-    <state x="1079" y="461" key="VcsDiffUtil.ChangesDialog/0.0.2560.1440/2560.413.1680.1027@0.0.2560.1440" timestamp="1597396131656" />
+    <state x="968" y="463" key="#com.intellij.openapi.updateSettings.impl.PluginUpdateInfoDialog/2560.0.3840.2160/0.0.2560.1440@0.0.2560.1440" timestamp="1650179314951" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -871,8 +785,18 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/routes/fsdata.js</url>
-          <line>668</line>
+          <line>682</line>
           <option name="timeStamp" value="17" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/routes/fsdata.js</url>
+          <line>72</line>
+          <option name="timeStamp" value="20" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/routes/fsdata.js</url>
+          <line>120</line>
+          <option name="timeStamp" value="21" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

@@ -42,6 +42,7 @@ async function checkHost(req, res, next) {
         (req.headers.host == 'play.rexfue.de:'+PORT) ||
         (req.headers.host == 'nuccy:'+PORT) ||
         (req.headers.host == '213.136.85.253:'+PORT) ||
+        (req.headers.host == 'h2953026.stratoserver.net:8081') ||
         (req.headers.host == 'macbig:'+PORT)                 //Port is important if the url has it
     ) {
         req.url = '/fs' + req.url;
@@ -78,6 +79,10 @@ async function checkHost(req, res, next) {
     next();
 }
 
+// Root redirect - MUSS VOR checkHost stehen!
+app.get('/', function(req, res) {
+    res.redirect('/fs/');
+});
 
 app.get('*', checkHost);
 app.post('*', checkHost);

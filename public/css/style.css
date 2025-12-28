@@ -373,3 +373,48 @@ radio {
 #meldung h2 {
 	padding-top: 30px;
 }
+
+/* Modal Popup Styles */
+#infoModal.modal {
+	display: none !important;
+	position: fixed !important;
+	z-index: 999999 !important;
+	left: 0 !important;
+	top: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	overflow: auto !important;
+	background-color: rgba(0, 0, 0, 0.7) !important;
+}
+
+#infoModal .modal-content {
+	background-color: #fefefe !important;
+	margin: 30% auto 0 auto !important;
+	padding: 30px !important;
+	border: 2px solid #0099cc !important;
+	border-radius: 8px !important;
+	width: 900px !important;
+	max-width: 1000px !important;
+	text-align: center !important;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
+	position: relative !important;
+	z-index: 1000000 !important;
+}
+
+.modal-content h2 {
+	color: #0099cc;
+	margin-top: 0;
+	margin-bottom: 20px;
+}
+
+.modal-content p {
+	margin: 15px 0;
+	text-align: left;
+	line-height: 1.5;
+}
+
+#modalOkBtn {
+	margin-top: 20px;
+	width: 100px;
+	height: 40px;
+}
